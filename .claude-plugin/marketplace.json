@@ -1,0 +1,73 @@
+{
+  "name": "nalya",
+  "owner": {
+    "name": "Nalya",
+    "email": "support@nalya.io",
+    "url": "https://nalya.io"
+  },
+  "metadata": {
+    "description": "Nalya's Claude Code plugin for mobile app growth."
+  },
+  "plugins": [
+    {
+      "name": "nalya",
+      "source": "./",
+      "description": "Mobile app growth through Nalya: App Store and Google Play review replies, ASO, crash and ANR triage, feature flags and A/B experiments, releases and staged rollouts, in-app purchase revenue, plus Nalya SDK setup and Nalya Studio.",
+      "category": "productivity",
+      "tags": [
+        "mobile",
+        "app-store",
+        "google-play",
+        "aso",
+        "reviews",
+        "crashes",
+        "feature-flags",
+        "experiments",
+        "releases",
+        "subscriptions"
+      ],
+      "relevance": {
+        "topic": "mobile app growth",
+        "signals": {
+          "cli": [
+            "fastlane",
+            "bundletool",
+            "eas"
+          ],
+          "hosts": [
+            "appstoreconnect.apple.com",
+            "api.appstoreconnect.apple.com",
+            "play.google.com",
+            "androidpublisher.googleapis.com"
+          ],
+          "filesRead": [
+            "**/fastlane/Fastfile",
+            "**/fastlane/metadata/**",
+            "**/fastlane/Appfile",
+            "**/*.xcodeproj/project.pbxproj",
+            "**/app/build.gradle.kts",
+            "**/app/build.gradle"
+          ],
+          "manifestDeps": [
+            {
+              "file": "(^|/)build\\.gradle(\\.kts)?$|(^|/)libs\\.versions\\.toml$",
+              "pattern": "com\\.posthog|com\\.amplitude|com\\.mixpanel|com\\.statsig|firebase-(crashlytics|config)|com\\.google\\.android\\.play:review"
+            },
+            {
+              "file": "(^|/)Package\\.resolved$|(^|/)Podfile(\\.lock)?$",
+              "pattern": "posthog|[Aa]mplitude|[Mm]ixpanel|[Ss]tatsig|FirebaseCrashlytics|FirebaseRemoteConfig"
+            },
+            {
+              "file": "(^|/)package\\.json$",
+              "pattern": "\"(posthog-react-native|@amplitude/analytics-react-native|mixpanel-react-native|statsig-react-native|@react-native-firebase/(crashlytics|remote-config))\""
+            },
+            {
+              "file": "(^|/)pubspec\\.yaml$",
+              "pattern": "posthog_flutter|amplitude_flutter|mixpanel_flutter|statsig|firebase_crashlytics|firebase_remote_config"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[versions]
+mixpanel = "8.0.3"
+statsig = "4.38.0"
+
+[libraries]
+mixpanel = { group = "com.mixpanel.android", name = "mixpanel-android", version.ref = "mixpanel" }
+statsig = { group = "com.statsig", name = "android-sdk", version.ref = "statsig" }

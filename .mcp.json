@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "nalya": {
+      "type": "http",
+      "url": "https://api.nalya.io/api/mcp",
+      "headers": { "Authorization": "Bearer ${user_config.nalya_mcp_key}" }
+    }
+  }
+}

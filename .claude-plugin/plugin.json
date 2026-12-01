@@ -1,0 +1,56 @@
+{
+  "name": "nalya",
+  "displayName": "Nalya",
+  "version": "0.3.0",
+  "description": "Mobile app growth from Claude Code, through Nalya: reply to App Store and Google Play reviews, ASO for store listings, crash and ANR triage, feature flags and A/B experiments, releases and staged rollouts, and in-app purchase revenue. Also sets up the Nalya SDK in your app and pairs Claude Code with Nalya Studio.",
+  "author": {
+    "name": "Nalya",
+    "email": "support@nalya.io",
+    "url": "https://nalya.io"
+  },
+  "homepage": "https://mcp.nalya.io",
+  "documentationUrl": "https://nalya.io/guides",
+  "supportUrl": "mailto:support@nalya.io",
+  "privacyPolicyUrl": "https://nalya.io/privacy",
+  "termsOfServiceUrl": "https://nalya.io/terms",
+  "license": "MIT",
+  "keywords": [
+    "nalya",
+    "mobile app",
+    "app growth",
+    "aso",
+    "app store optimization",
+    "app store",
+    "google play",
+    "app store reviews",
+    "review replies",
+    "crash reports",
+    "anr",
+    "crash triage",
+    "feature flags",
+    "a/b testing",
+    "experiments",
+    "release management",
+    "staged rollout",
+    "testflight",
+    "in-app purchases",
+    "subscriptions",
+    "posthog",
+    "amplitude",
+    "mixpanel",
+    "statsig",
+    "firebase",
+    "sdk",
+    "studio"
+  ],
+  "userConfig": {
+    "nalya_mcp_key": {
+      "type": "string",
+      "title": "Nalya MCP key",
+      "description": "Your vq_ MCP key from Nalya → Settings → MCP keys. Stored in your system keychain, never in the project.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "repository": "https://github.com/tapet-app/nalya-plugin"
+}

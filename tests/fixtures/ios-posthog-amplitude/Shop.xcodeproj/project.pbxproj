@@ -1,0 +1,15 @@
+// !$*UTF8*$!
+{
+	objects = {
+		A1 /* XCRemoteSwiftPackageReference "posthog-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/PostHog/posthog-ios.git";
+		};
+		A2 /* XCRemoteSwiftPackageReference "experiment-ios-client" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/amplitude/experiment-ios-client";
+		};
+		B1 /* PostHog */ = { isa = XCSwiftPackageProductDependency; productName = PostHog; };
+		B2 /* Experiment */ = { isa = XCSwiftPackageProductDependency; productName = Experiment; };
+	};
+}

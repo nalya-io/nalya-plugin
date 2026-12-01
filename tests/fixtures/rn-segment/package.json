@@ -1,0 +1,8 @@
+{
+  "name": "shop",
+  "dependencies": {
+    "react-native": "0.76.3",
+    "@segment/analytics-react-native": "2.20.3",
+    "@sentry/react-native": "6.3.0"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "nalya",
+  "version": "0.3.0",
+  "description": "Mobile app growth through Nalya: App Store and Google Play review replies, ASO, crash and ANR triage, feature flags and A/B experiments, releases and staged rollouts, and in-app purchase revenue.",
+  "mcpServers": {
+    "nalya": {
+      "httpUrl": "https://api.nalya.io/api/mcp",
+      "headers": { "Authorization": "Bearer ${NALYA_MCP_KEY}" }
+    }
+  },
+  "settings": [
+    {
+      "name": "Nalya MCP key",
+      "description": "Your vq_ MCP key from Nalya → Settings → MCP keys.",
+      "envVar": "NALYA_MCP_KEY",
+      "sensitive": true
+    }
+  ]
+}
