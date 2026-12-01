@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "nalya",
-      "source": "./",
+      "source": "./plugins/nalya",
       "description": "Mobile app growth through Nalya: App Store and Google Play review replies, ASO, crash and ANR triage, feature flags and A/B experiments, releases and staged rollouts, in-app purchase revenue, plus Nalya SDK setup and Nalya Studio.",
       "category": "productivity",
       "tags": [
