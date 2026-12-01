@@ -2,7 +2,7 @@
   "name": "nalya",
   "displayName": "Nalya",
   "version": "0.3.0",
-  "description": "Mobile app growth from Claude Code, through Nalya: reply to App Store and Google Play reviews, ASO for store listings, crash and ANR triage, feature flags and A/B experiments, releases and staged rollouts, and in-app purchase revenue. Also sets up the Nalya SDK in your app and pairs Claude Code with Nalya Studio.",
+  "description": "Mobile app growth from Claude Code, through Nalya: reply to App Store and Google Play reviews, ASO for store listings, crash and ANR triage, feature flags and A/B experiments, releases and staged rollouts, and in-app purchase revenue. Also sets up the Nalya SDK in your app.",
   "author": {
     "name": "Nalya",
     "email": "support@nalya.io",
@@ -40,8 +40,7 @@
     "mixpanel",
     "statsig",
     "firebase",
-    "sdk",
-    "studio"
+    "sdk"
   ],
   "userConfig": {
     "nalya_mcp_key": {

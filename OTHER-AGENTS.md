@@ -3,7 +3,7 @@
 The Nalya MCP server works in any agent that supports remote MCP servers over
 streamable HTTP. The skills in `plugins/nalya/skills/` use the open Agent Skills format
 (`SKILL.md` folders), which Cursor, Codex, VS Code Copilot and Gemini CLI also
-read. `/nalya:setup` and `/nalya:studio` as slash commands are Claude Code
+read. `/nalya:setup` as a slash command is Claude Code
 only; in other agents the same skills load when the ask fits, or by name.
 
 Get the skills by cloning this repository
@@ -19,8 +19,7 @@ export NALYA_MCP_KEY=vq_your_key
 ```
 
 The skills you'll want are `store-reviews`, `aso`, `crash-triage`,
-`flags-experiments`, `releases`, `revenue` and `setup`. `studio` assumes
-Claude Code.
+`flags-experiments`, `releases`, `revenue` and `setup`.
 
 ## Cursor
 

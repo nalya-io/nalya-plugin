@@ -4,8 +4,7 @@
 This plugin lets Claude Code work with your Nalya account: read and answer
 store reviews, improve your store listing, triage crashes, run feature flags
 and experiments, ship releases and read in-app purchase revenue, all from the
-repository you're working in. It also sets up the Nalya SDK in your app and
-makes Claude Code the local agent for Nalya Studio.
+repository you're working in. It also sets up the Nalya SDK in your app.
 
 You need a Nalya account with your app connected. Every change that reaches a
 store, a live flag or real money is shown to you first and runs only when you
@@ -43,17 +42,6 @@ can run them by name.
   buyer ref to your identity tool, and tells you exactly which connections to
   make in Nalya → Settings → Connections. Changes are left uncommitted for you
   to review. No secret key is ever written into your code.
-- **`/nalya:studio [code]`** (early access): pairs this Claude Code session
-  with Nalya Studio, a view in the Nalya console. Open Studio, give the agent
-  the pairing code it shows, then type prompts in Studio such as "run through
-  onboarding and capture screenshots" or "check the receipt total is right
-  and Approve is enabled". Claude drives your app on an iOS simulator or
-  device, an Android emulator or device, or a browser, with the tools on your
-  machine (`xcrun simctl`, `adb`, a browser MCP or Playwright), and Studio
-  shows every step, check, question, screenshot and recording live. It asks
-  you in Studio when it's unsure, and you answer there. Runs on your machine;
-  only the events and the media you see in Studio are sent to Nalya. Needs
-  the MCP key below.
 - **Nalya MCP server**: the plugin registers `https://api.nalya.io/api/mcp`.
   When you enable the plugin, Claude Code asks for your Nalya MCP key (Nalya →
   Settings → MCP keys) and keeps it in your system keychain. Change it later
@@ -73,8 +61,7 @@ Or from a terminal: `claude plugin marketplace add nalya-io/nalya-plugin` then
 Then open your app's repository in Claude Code and run `/nalya:setup`, or just
 ask "set up Nalya in this app". After that, ask things like "what are people
 saying in my reviews this week?", "what's my top crash?" or "ramp the new
-checkout flag to 20%". For Studio, open it in the console and run
-`/nalya:studio <code>`.
+checkout flag to 20%".
 
 ## What Nalya does with your tools
 
@@ -100,9 +87,7 @@ Code with GitHub Copilot, Gemini CLI and Windsurf. Setup for each is in
   confirmation.
 - **Local commands**: `setup` only searches and reads files in your
   repository, then edits the files it tells you about; it runs your build
-  command if that's quick. `studio` runs device and browser tools on
-  your machine (`xcrun simctl`, `adb`, Playwright, `ffmpeg`) and uploads the
-  screenshots and recordings you see in Studio to Nalya.
+  command if that's quick.
 - Nothing is sent to your analytics or crash tools by the plugin, and no
   secret is written to your code.
 
