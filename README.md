@@ -63,11 +63,11 @@ can run them by name.
 ## Install
 
 ```
-/plugin marketplace add tapet-app/nalya-plugin
+/plugin marketplace add nalya-io/nalya-plugin
 /plugin install nalya@nalya
 ```
 
-Or from a terminal: `claude plugin marketplace add tapet-app/nalya-plugin` then
+Or from a terminal: `claude plugin marketplace add nalya-io/nalya-plugin` then
 `claude plugin install nalya@nalya`.
 
 Then open your app's repository in Claude Code and run `/nalya:setup`, or just

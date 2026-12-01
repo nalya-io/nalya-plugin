@@ -15,7 +15,7 @@ MCP key, any vendor secret or service account) never go in the app.
 
 Versions: Kotlin `io.nalya:nalya` / `io.nalya:nalya-android` **0.5.0** (Maven
 Central). Swift package `NalyaSDK` **0.1.0** from
-`https://github.com/tapet-app/nalya-swift`.
+`https://github.com/nalya-io/nalya-swift`.
 
 ## Android (native)
 
@@ -61,7 +61,7 @@ iOS, report a verified StoreKit 2 purchase with
 
 ## iOS (Swift / SwiftUI)
 
-Add the package `https://github.com/tapet-app/nalya-swift` (product
+Add the package `https://github.com/nalya-io/nalya-swift` (product
 `NalyaSDK`) from 0.1.0: in `Package.swift`, or tell the developer to add it in
 Xcode (File → Add Package Dependencies) when the project is managed by Xcode
 alone. Don't hand-edit `project.pbxproj`.

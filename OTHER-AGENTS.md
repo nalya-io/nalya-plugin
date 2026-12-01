@@ -7,7 +7,7 @@ read. `/nalya:setup` and `/nalya:studio` as slash commands are Claude Code
 only; in other agents the same skills load when the ask fits, or by name.
 
 Get the skills by cloning this repository
-(`git clone https://github.com/tapet-app/nalya-plugin`); they are the
+(`git clone https://github.com/nalya-io/nalya-plugin`); they are the
 folders under `skills/`.
 
 Every option below reads your key from an environment variable or a prompt,
@@ -91,7 +91,7 @@ your key and keeps it in your system keychain. Install it from a local copy
 of this repository:
 
 ```
-gemini extensions install https://github.com/tapet-app/nalya-plugin
+gemini extensions install https://github.com/nalya-io/nalya-plugin
 ```
 
 Or add only the MCP server, in `~/.gemini/settings.json` or

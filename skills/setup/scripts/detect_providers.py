@@ -130,7 +130,7 @@ SIGNATURES: list[tuple[str, str, tuple[str, ...], str]] = [
      r"com\.launchdarkly:launchdarkly-android-client-sdk|\bpod\s+['\"]LaunchDarkly['\"]|launchdarkly/ios-client-sdk|launchdarkly-react-native-client-sdk|@launchdarkly/react-native-client-sdk|launchdarkly_flutter_client_sdk"),
     # Nalya itself
     ("nalya", "sdk", (ER,),
-     r"io\.nalya:nalya(-android)?|tapet-app/nalya-swift|io\.verqu:verqu-android|\bimport\s+NalyaSDK\b"),
+     r"io\.nalya:nalya(-android)?|(?:tapet-app|nalya-io)/nalya-swift|io\.verqu:verqu-android|\bimport\s+NalyaSDK\b"),
 ]
 
 # Call sites that show a tool is really used for flags or experiments, or who
@@ -253,7 +253,7 @@ def nalya_sdk_for(platforms: list[str]) -> dict:
     if "android" in p:
         out["packages"]["android"] = "io.nalya:nalya-android (Maven Central)"
     if "ios" in p:
-        out["packages"]["ios"] = "NalyaSDK Swift package, https://github.com/tapet-app/nalya-swift"
+        out["packages"]["ios"] = "NalyaSDK Swift package, https://github.com/nalya-io/nalya-swift"
     if not out["available"]:
         out["reason"] = "No Android or iOS app found here. Run this from the app's root."
     return out
