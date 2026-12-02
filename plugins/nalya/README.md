@@ -43,10 +43,12 @@ can run them by name.
   make in Nalya → Settings → Connections. Changes are left uncommitted for you
   to review. No secret key is ever written into your code.
 - **Nalya MCP server**: the plugin registers `https://api.nalya.io/api/mcp`.
-  When you enable the plugin, Claude Code asks for your Nalya MCP key (Nalya →
-  Settings → MCP keys) and keeps it in your system keychain. Change it later
-  with `/plugin configure nalya`. Without a key the skill still works; it just
-  can't fill in your ingest key or see which tools you already connected.
+  Sign in once: run `/mcp`, pick **nalya**, choose **Authenticate**, and click
+  **Allow** on the Nalya page that opens. You choose which apps it can use and
+  whether it can act or only read. Claude Code keeps the sign-in; turn it off
+  any time in Nalya → Settings → MCP keys. Signed out, the setup skill still
+  works; it just can't fill in your ingest key or see which tools you already
+  connected.
 
 ## Install
 

@@ -8,9 +8,9 @@ description: Ship mobile app releases to Google Play and the App Store through N
 This skill works through the tools of the Nalya MCP server
 (`https://api.nalya.io/api/mcp`; in Claude Code they're named
 `mcp__plugin_nalya_nalya__*`). It needs a Nalya account with the app's store account connected.
-If those tools aren't available, the server isn't connected: in Claude Code,
-tell the developer to set their key with `/plugin configure nalya` (Nalya →
-Settings → MCP keys) and restart; in another agent, point them to `OTHER-AGENTS.md` in
+If those tools aren't available, the server isn't signed in: in Claude Code,
+tell the developer to run `/mcp`, pick **nalya** and choose **Authenticate**
+(Nalya opens in the browser; they click **Allow**); in another agent, point them to `OTHER-AGENTS.md` in
 https://github.com/nalya-io/nalya-plugin. Never ask for a key in the chat.
 
 ## Read first

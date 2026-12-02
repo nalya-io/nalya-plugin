@@ -1,7 +1,7 @@
 {
   "name": "nalya",
   "displayName": "Nalya",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Mobile app growth from Claude Code, through Nalya: reply to App Store and Google Play reviews, ASO for store listings, crash and ANR triage, feature flags and A/B experiments, releases and staged rollouts, and in-app purchase revenue. Also sets up the Nalya SDK in your app.",
   "author": {
     "name": "Nalya",
@@ -42,14 +42,5 @@
     "firebase",
     "sdk"
   ],
-  "userConfig": {
-    "nalya_mcp_key": {
-      "type": "string",
-      "title": "Nalya MCP key",
-      "description": "Your vq_ MCP key from Nalya → Settings → MCP keys. Stored in your system keychain, never in the project.",
-      "sensitive": true,
-      "required": false
-    }
-  },
   "repository": "https://github.com/nalya-io/nalya-plugin"
 }

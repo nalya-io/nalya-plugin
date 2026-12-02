@@ -10,6 +10,11 @@ Get the skills by cloning this repository
 (`git clone https://github.com/nalya-io/nalya-plugin`); they are the
 folders under `plugins/nalya/skills/`.
 
+Most agents (Cursor, Codex, VS Code Copilot, Gemini CLI) can sign in with the
+browser instead: add the server with no key, and when the agent says it needs
+sign-in, open it and click **Allow** on Nalya's page. Use a key only where an
+agent can't sign in.
+
 Every option below reads your key from an environment variable or a prompt,
 so it never sits in a file you commit. Get the key from Nalya → Settings →
 MCP keys, and set it in your shell profile:

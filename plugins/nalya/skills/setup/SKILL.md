@@ -60,9 +60,9 @@ its existing connections, so you don't tell the owner to connect something
 twice. A dual-store app is two apps in Nalya: handle both.
 
 If they aren't available, carry on without them and say once that the
-owner can connect the Nalya MCP server (the plugin asks for the MCP key when
-it's enabled; the key is in Nalya → Settings → MCP keys) to fill in the ingest
-key and check connections next time.
+owner can sign the plugin in to Nalya (`/mcp` → **nalya** → **Authenticate**,
+then **Allow** in the browser) to fill in the ingest key and check
+connections next time.
 
 ## 3. Decide one tool per job
 
