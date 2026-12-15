@@ -5,7 +5,7 @@ Nalya SDK sends no usage events of its own. Each app connects as many tools as
 it uses, and each job is served by one tool.
 
 Status: **live** = Nalya reads it today. **coming** = being built; connect it
-once Nalya lists the tool in Settings → Connections. **partial** = a reduced
+once Nalya lists the tool on the app's Connections page in Nalya. **partial** = a reduced
 mode, because the vendor's API only allows part of the job. **no** = Nalya
 can't read this job from the tool.
 
@@ -35,33 +35,34 @@ For each job Nalya uses, in order:
 
 So when an app uses Mixpanel for events and Statsig for flags, Nalya serves
 flags from **Mixpanel** (it comes first and can do flags) until the owner picks
-Statsig for flags in Settings → Connections → Which tool does each job. That
-job needs a binding.
+Statsig for flags on the app's Connections page in Nalya, under which tool
+does each job. Step 3 of the skill calls this a binding.
 
-## Connecting each tool (Nalya → the app → Settings → Connections)
+## Connecting each tool (the app's Connections page in Nalya)
 
 The owner types these into Nalya's form themselves. They never go in code, in
 the repo, in chat, or in a message to anyone.
 
 - **PostHog**: the PostHog card signs in with PostHog (OAuth). Nothing to copy.
 - **Amplitude**: data region (US or EU), Project ID, API key and Secret key
-  (Amplitude → Settings → Projects → the project). For flags and experiments
-  also the Experiment management key (Amplitude Experiment → Settings →
-  Management API). An app that uses only Amplitude Experiment still connects
+  (in Amplitude's organization pages, Projects, then the project). For flags
+  and experiments also the Experiment management key (the Management API page
+  of Amplitude Experiment). An app that uses only Amplitude Experiment still connects
   the Amplitude project its experiments live in.
 - **Mixpanel**: data region (US, EU or India), Project ID (the number after
-  `/project/` in the Mixpanel address), Workspace ID (the number after
-  `/view/`), and a service account's username and secret (Organization
-  settings → Service accounts; give it access to the project).
-- **Statsig**: a Console API key (Project Settings → Keys & Environments;
+  `project/` in the Mixpanel address), Workspace ID (the number after
+  `view/`), and a service account's username and secret (the organization's
+  Service accounts page; give it access to the project).
+- **Statsig**: a Console API key (the project's Keys & Environments page;
   it starts with `console-`).
 - **Firebase**: the Google Analytics property ID, and a service account key
-  file (Project settings → Service accounts). Add the account as a Viewer on
+  file (the Firebase project's Service accounts tab). Add the account as a Viewer on
   the GA property and give it the Remote Config Admin role.
 - **Segment**: data region, the Unify space ID and a Profile API access token
-  (Unify settings → API access); for the event catalog, also a Public API token.
+  (the API access page of the Unify space); for the event catalog, also a
+  Public API token.
 - **mParticle**: Org, Account and Workspace IDs, and a Profile API client ID
-  and secret (Settings → API credentials); for email search, also the server
+  and secret (mParticle's API keys page); for email search, also the server
   input key and secret.
 - **AppMetrica**: only shows once Nalya turns on its flag. The Application ID
   and an OAuth token with the `appmetrica:read` scope.
@@ -116,4 +117,4 @@ router, the events may live in a destination the app code never names (set up
 in the router's dashboard). Ask the developer which destinations are on, and
 treat each as a tool the app uses for events (and identity, if user ids are
 forwarded). Destinations wired in code (Segment destination plugins, mParticle
-kits) match the router patterns in signatures.md.
+kits) are listed in reference/signatures.md as via-router modules.

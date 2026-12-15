@@ -1,15 +1,15 @@
 {
   "name": "nalya",
   "displayName": "Nalya",
-  "version": "0.4.0",
-  "description": "Mobile app growth from Claude Code, through Nalya: reply to App Store and Google Play reviews, ASO for store listings, crash and ANR triage, feature flags and A/B experiments, releases and staged rollouts, and in-app purchase revenue. Also sets up the Nalya SDK in your app.",
+  "version": "0.4.2",
+  "description": "Mobile app growth from Claude Code, through Nalya: reply to App Store and Google Play reviews, ASO for store listings, crash and ANR triage, feature flags and A/B experiments, releases and staged rollouts, and in-app purchase revenue. Also sets up the Nalya SDK in your app and connects your tools to Nalya from the terminal.",
   "author": {
     "name": "Nalya",
     "email": "support@nalya.io",
     "url": "https://nalya.io"
   },
   "homepage": "https://mcp.nalya.io",
-  "documentationUrl": "https://mcp.nalya.io",
+  "documentationUrl": "https://nalya.io/guides",
   "supportUrl": "mailto:support@nalya.io",
   "privacyPolicyUrl": "https://nalya.io/privacy",
   "termsOfServiceUrl": "https://nalya.io/terms",
@@ -41,6 +41,5 @@
     "statsig",
     "firebase",
     "sdk"
-  ],
-  "repository": "https://github.com/nalya-io/nalya-plugin"
+  ]
 }
