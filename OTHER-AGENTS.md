@@ -3,12 +3,8 @@
 The Nalya MCP server works in any agent that supports remote MCP servers over
 streamable HTTP. The skills in `plugins/nalya/skills/` use the open Agent Skills format
 (`SKILL.md` folders), which Cursor, Codex, VS Code Copilot and Gemini CLI also
-read. `/nalya:setup` as a slash command is Claude Code
+read. `/nalya:setup` and `/nalya:connect` as slash commands are Claude Code
 only; in other agents the same skills load when the ask fits, or by name.
-
-Get the skills by cloning this repository
-(`git clone https://github.com/nalya-io/nalya-plugin`); they are the
-folders under `plugins/nalya/skills/`.
 
 Most agents (Cursor, Codex, VS Code Copilot, Gemini CLI) can sign in with the
 browser instead: add the server with no key, and when the agent says it needs
@@ -90,12 +86,12 @@ Skills: copy the skill folders into `.github/skills/` in your repository, or
 ## Gemini CLI
 
 This repository is also a Gemini CLI extension (`gemini-extension.json`):
-it registers the Nalya MCP server, and Gemini asks for your key and keeps it
-in your system keychain. It doesn't load the skills; copy those as below.
-Install it with:
+it registers the Nalya MCP server, and Gemini asks for
+your key and keeps it in your system keychain. Install it from a local copy
+of this repository:
 
 ```
-gemini extensions install https://github.com/nalya-io/nalya-plugin
+gemini extensions install ./path/to/nalya-plugin
 ```
 
 Or add only the MCP server, in `~/.gemini/settings.json` or
@@ -112,7 +108,7 @@ Or add only the MCP server, in `~/.gemini/settings.json` or
 }
 ```
 
-Skills: copy the skill folders into `.agents/skills/`
+Skills: copy the skill folders from `plugins/nalya/skills/` into `.agents/skills/`
 or `.gemini/skills/` in your project, or `~/.gemini/skills/` for all
 projects.
 

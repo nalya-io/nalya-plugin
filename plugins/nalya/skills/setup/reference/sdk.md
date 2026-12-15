@@ -3,8 +3,8 @@
 Prefer the Nalya MCP tool `install_sdk` (pass the app and platform): it returns
 the app's own ingest key and the current snippets. Use this page when the
 Nalya MCP server isn't connected; put a clearly marked placeholder where the
-ingest key goes and tell the owner where to find it (Nalya → the app →
-Settings → App SDK).
+ingest key goes and tell the owner where to find it (the app's App SDK page
+in Nalya).
 
 The **ingest key** (`lo_pub_…`) is public: it only lets a build append events
 for one app, and it is meant to ship in the binary. Put it where the app keeps
@@ -29,7 +29,7 @@ implementation("io.nalya:nalya-android:0.5.0")
 import io.nalya.sdk.Nalya
 
 Nalya.init(this, BuildConfig.NALYA_INGEST_KEY, buyerRef = null)
-// then the buyer ref line for the identity tool (providers.md)
+// then the buyer ref line for the identity tool (reference/providers.md)
 ```
 
 ```kotlin
