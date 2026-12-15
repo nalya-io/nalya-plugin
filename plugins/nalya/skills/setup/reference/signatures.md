@@ -13,16 +13,16 @@ Dependencies are declared in these files. Search them first:
   A catalog may split a coordinate into `group = "com.mixpanel.android"` and
   `name = "mixpanel-android"`, so search for the group or the name on its own
   when the full `group:name` doesn't match.
-- iOS: the dependency manifests and their lock files at the project root,
+- iOS: the dependency manifests at the project root,
   `Package.swift`, `Package.resolved`, and the Xcode project file
   (`project.pbxproj`, which names Swift packages by `productName = …` and by
   their repository address).
-- React Native and Expo: `package.json`, `app.json`, `app.config.js` or
-  `app.config.ts`.
-- Flutter: `pubspec.yaml`.
+- React Native and Expo: the JavaScript manifest at the project root and the
+  Expo app config.
+- Flutter: the Dart manifest at the project root.
 
 Skip generated and third-party folders: third-party libraries, build output,
-caches and vendored code (`node_modules`, `build`, `.build`, `DerivedData`,
+caches and vendored code (`build`, `.build`, `DerivedData`,
 `.dart_tool`, `vendor`, `dist`, `.next`, `.expo` and the like).
 
 Call sites (the usage patterns further down) are in the app's own sources:
@@ -35,9 +35,9 @@ Call sites (the usage patterns further down) are in the app's own sources:
 | Android | a module build script applies `com.android.application` (or `androidApplication`, `android.application`) |
 | Kotlin Multiplatform | a build script or the catalog has `kotlin("multiplatform")`, `org.jetbrains.kotlin.multiplatform` or `kotlinMultiplatform` |
 | iOS | a `project.pbxproj` |
-| React Native | `react-native` in the dependencies of `package.json` |
-| Expo | `expo` in the dependencies of `package.json` |
-| Flutter | `pubspec.yaml` with a `flutter:` section and `sdk: flutter` |
+| React Native | `react-native` in the dependencies of the JavaScript manifest |
+| Expo | `expo` in the dependencies of the JavaScript manifest |
+| Flutter | a Dart manifest with a `flutter:` section and `sdk: flutter` |
 | Unity | a `ProjectVersion.txt` (Unity keeps it in the project's configuration folder, next to `Assets`) |
 
 If you find no platform at all, you're not at the app's root: find it first.
@@ -63,7 +63,7 @@ which jobs the app *can* use the tool for; the usage patterns below confirm it.
 | Amplitude | analytics | events, identity | `com.amplitude:analytics-android`, `com.amplitude:android-sdk`, `'Amplitude'`, `'AmplitudeSwift'`, `amplitude/Amplitude-Swift`, `amplitude/Amplitude-iOS`, `@amplitude/analytics-react-native`, `@amplitude/react-native`, `amplitude_flutter` |
 | Amplitude | experiment | flags, experiments | `com.amplitude:experiment-android-client`, `'AmplitudeExperiment'`, `amplitude/experiment-ios-client`, `@amplitude/experiment-react-native-client`, `amplitude_experiment` |
 | Mixpanel | mixpanel | events, identity, flags, experiments | `com.mixpanel.android:mixpanel-android`, `'Mixpanel'`, `'Mixpanel-swift'`, `mixpanel/mixpanel-swift`, `mixpanel/mixpanel-iphone`, `mixpanel-react-native`, `mixpanel_flutter` |
-| Statsig | statsig | flags, experiments | `com.statsig:android-sdk`, `com.statsig:android-local-eval`, `'Statsig'` (iOS manifest), `statsig-io/statsig-kit`, `statsig-io/ios-sdk`, `@statsig/react-native-bindings`, `@statsig/expo-bindings`, `statsig-react-native`, `statsig:` (pubspec) |
+| Statsig | statsig | flags, experiments | `com.statsig:android-sdk`, `com.statsig:android-local-eval`, `'Statsig'` (iOS manifest), `statsig-io/statsig-kit`, `statsig-io/ios-sdk`, `@statsig/react-native-bindings`, `@statsig/expo-bindings`, `statsig-react-native`, `statsig:` (Dart manifest) |
 | Firebase | analytics | events | `firebase-analytics`, `'FirebaseAnalytics'`, `Firebase/Analytics`, `productName = FirebaseAnalytics`, `@react-native-firebase/analytics`, `firebase_analytics` |
 | Firebase | remote-config | flags | `firebase-config`, `'FirebaseRemoteConfig'`, `Firebase/RemoteConfig`, `productName = FirebaseRemoteConfig`, `@react-native-firebase/remote-config`, `firebase_remote_config` |
 | Firebase Crashlytics | crashlytics | errors | `firebase-crashlytics`, `com.google.firebase.crashlytics`, `'FirebaseCrashlytics'`, `Firebase/Crashlytics`, `productName = FirebaseCrashlytics`, `@react-native-firebase/crashlytics`, `firebase_crashlytics` |
@@ -147,7 +147,7 @@ Beyond the five jobs, Nalya connects tools that feed its other screens.
 | Lokalise | connect | ASO | listing translations through the team's translation memory | `lokalise.yml`, `.lokalise.yml`, or a GitHub workflow that uses a `lokalise/` action |
 | Phrase | connect | ASO | listing translations through the team's translation memory | `.phrase.yml` or `.phraseapp.yml` |
 | Claude Code | connect | Issues | Nalya hands it a crash or review finding and follows the fix PR to release | a `.claude` folder, a Claude Code project instructions file at the root, or a GitHub workflow that uses `anthropics/claude-code-action` |
-| GitHub Copilot | connect | Issues | Nalya files the finding as an issue for it and follows the PR | `.github/copilot-instructions.md` or a `copilot-setup-steps` workflow |
+| GitHub Copilot | connect | Issues | Nalya files the finding as an issue for it and follows the PR | `.github/copilot-instructions.md` or a Copilot workflow under `.github/workflows` |
 | Cursor (background runs) | connect | Issues | Nalya hands it a finding and follows the PR | `.cursorrules` or a `.cursor` folder with rules |
 | OpenAI Codex | request | Issues | Nalya hands it a finding and follows the PR | a `.codex` folder |
 
