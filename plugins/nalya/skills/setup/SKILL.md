@@ -59,7 +59,7 @@ dependencies and a few call patterns:
 
 ## 2. Find the app in Nalya
 
-If the Nalya MCP tools are available (`list_apps`, `get_app`, `install_sdk`):
+If the Nalya MCP tools are available (`list_apps`, `get_app` and the SDK tool):
 find the app by package name or bundle id with `list_apps`, then `get_app` for
 its existing connections, so you don't tell the owner to connect something
 twice. A dual-store app is two apps in Nalya: handle both.
@@ -112,11 +112,11 @@ the connected tools, and that subscriptions still arrive from the stores. If
 the SDK is already in the app, check it instead of adding it again: version,
 `init` placement, purchase tracking, buyer ref.
 
-Otherwise, following reference/sdk.md (or `install_sdk`'s output, which wins):
+Otherwise, following reference/sdk.md (or the Nalya SDK tool's output, which wins):
 
-1. Add the dependency the way the app declares its others (version catalog,
-   `build.gradle.kts`, `Package.swift`). For an Xcode-only project, give the
-   developer the package address instead of editing `project.pbxproj`.
+1. Add the Nalya SDK the way the app declares its other libraries. When the
+   iOS project is managed only in Xcode, tell the developer to add the Swift
+   package there rather than editing the Xcode project file.
 2. Initialize once, at startup, after the app's other SDKs.
 3. Find the app's purchase handling (`PurchasesUpdatedListener`,
    `BillingClient`, StoreKit 2 `product.purchase`, `Transaction.updates`, or a

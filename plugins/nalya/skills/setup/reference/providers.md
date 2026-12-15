@@ -90,7 +90,7 @@ Wire it to the tool chosen for **identity**:
 | none, or the app has its own user ids | `Nalya.setBuyerRef(uid)` after sign-in, `setBuyerRef(null)` on sign-out | same |
 
 Check each call against the vendor SDK version the app actually uses (its
-sources are in the Gradle cache, Pods or the package checkout), and use the
+sources are in the build tool's cache or the library checkout), and use the
 instance the app already holds rather than a new one.
 
 - **Amplitude** matches on the exact Amplitude **user id**, so it only works
