@@ -1,9 +1,8 @@
 # Adding the Nalya SDK
 
-Prefer the Nalya MCP server's SDK tool (pass the app and platform): it returns
-the app's own ingest key and the current snippets. Use this page when the
-Nalya MCP server isn't connected; put a clearly marked placeholder where the
-ingest key goes and tell the owner where to find it (the app's App SDK page
+This page is the source for the code to add. When the Nalya MCP server is
+signed in, take only the app's ingest key from its SDK tool. When it isn't,
+put a clearly marked placeholder where the ingest key goes and tell the owner where to find it (the app's App SDK page
 in Nalya).
 
 The **ingest key** (`lo_pub_…`) is public: it only lets a build append events

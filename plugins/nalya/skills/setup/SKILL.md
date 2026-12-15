@@ -112,7 +112,7 @@ the connected tools, and that subscriptions still arrive from the stores. If
 the SDK is already in the app, check it instead of adding it again: version,
 `init` placement, purchase tracking, buyer ref.
 
-Otherwise, following reference/sdk.md (or the Nalya SDK tool's output, which wins):
+Otherwise, following reference/sdk.md (the Nalya SDK tool, when available, gives only the app's ingest key):
 
 1. Add the Nalya SDK the way the app declares its other libraries. When the
    iOS project is managed only in Xcode, tell the developer to add the Swift
