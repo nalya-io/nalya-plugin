@@ -1,6 +1,6 @@
 # Adding the Nalya SDK
 
-Prefer the Nalya MCP tool `install_sdk` (pass the app and platform): it returns
+Prefer the Nalya MCP server's SDK tool (pass the app and platform): it returns
 the app's own ingest key and the current snippets. Use this page when the
 Nalya MCP server isn't connected; put a clearly marked placeholder where the
 ingest key goes and tell the owner where to find it (the app's App SDK page
@@ -8,21 +8,17 @@ in Nalya).
 
 The **ingest key** (`lo_pub_…`) is public: it only lets a build append events
 for one app, and it is meant to ship in the binary. Put it where the app keeps
-its other client SDK keys (a Gradle property feeding `BuildConfig`, an
+its other client SDK keys (a build property feeding `BuildConfig`, an
 `.xcconfig` or `Info.plist` entry, a config object), following the app's own
 convention. If the app has none, inline it as below. Secret keys (the `vq_…`
 MCP key, any vendor secret or service account) never go in the app.
 
-Versions: Kotlin `io.nalya:nalya` / `io.nalya:nalya-android` **0.5.0** (Maven
-Central). Swift package `NalyaSDK` **0.1.0** from
-`https://github.com/nalya-io/nalya-swift`.
+Current versions: Android `io.nalya:nalya-android:0.5.0`, Kotlin Multiplatform
+`io.nalya:nalya:0.5.0`, and the Swift package `NalyaSDK` **0.1.0** from
+https://github.com/nalya-io/nalya-swift. Add the library the way the app
+declares its other libraries (the version catalog, if the app uses one).
 
 ## Android (native)
-
-```kotlin
-// app/build.gradle.kts → dependencies (or the version catalog, if the app uses one)
-implementation("io.nalya:nalya-android:0.5.0")
-```
 
 ```kotlin
 // Application.onCreate(), after the app's other SDKs are set up
@@ -46,11 +42,6 @@ for (productId in purchase.products) {
 ## Kotlin Multiplatform (Android + iOS)
 
 ```kotlin
-// shared module → commonMain.dependencies
-implementation("io.nalya:nalya:0.5.0")
-```
-
-```kotlin
 // shared startup code
 Nalya.init(ingestKey = "<NALYA_INGEST_KEY>", buyerRef = null)
 ```
@@ -61,10 +52,9 @@ iOS, report a verified StoreKit 2 purchase with
 
 ## iOS (Swift / SwiftUI)
 
-Add the package `https://github.com/nalya-io/nalya-swift` (product
-`NalyaSDK`) from 0.1.0: in `Package.swift`, or tell the developer to add it in
-Xcode (File → Add Package Dependencies) when the project is managed by Xcode
-alone. Don't hand-edit `project.pbxproj`.
+The Swift package's product is `NalyaSDK`. When the project is managed only
+in Xcode, the developer adds the package there; don't edit the Xcode project
+file by hand.
 
 ```swift
 import NalyaSDK

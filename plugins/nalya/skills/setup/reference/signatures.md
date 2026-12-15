@@ -8,21 +8,22 @@ for it case-sensitively, and note the file and line of each hit as evidence.
 
 Dependencies are declared in these files. Search them first:
 
-- Android and Kotlin Multiplatform: the Gradle build files (`build.gradle`,
-  `build.gradle.kts`) and the version catalog (`gradle/libs.versions.toml`).
+- Android and Kotlin Multiplatform: each module's build script (`build.*` at
+  the module root, usually `.kts`) and the version catalog (`libs.versions.toml`).
   A catalog may split a coordinate into `group = "com.mixpanel.android"` and
   `name = "mixpanel-android"`, so search for the group or the name on its own
   when the full `group:name` doesn't match.
-- iOS: `Podfile`, `Podfile.lock`, `Package.swift`, `Package.resolved`,
-  `Cartfile`, and the Xcode project (`project.pbxproj`, which names Swift
-  packages by `productName = …` and by their repository address).
+- iOS: the dependency manifests and their lock files at the project root,
+  `Package.swift`, `Package.resolved`, and the Xcode project file
+  (`project.pbxproj`, which names Swift packages by `productName = …` and by
+  their repository address).
 - React Native and Expo: `package.json`, `app.json`, `app.config.js` or
   `app.config.ts`.
 - Flutter: `pubspec.yaml`.
 
-Skip generated and third-party folders: `node_modules`, `Pods`, `build`,
-`.build`, `.gradle`, `DerivedData`, `.dart_tool`, `Carthage`, `vendor`,
-`dist`, `.next`, `.expo`.
+Skip generated and third-party folders: third-party libraries, build output,
+caches and vendored code (`node_modules`, `build`, `.build`, `DerivedData`,
+`.dart_tool`, `vendor`, `dist`, `.next`, `.expo` and the like).
 
 Call sites (the usage patterns further down) are in the app's own sources:
 `.kt`, `.java`, `.swift`, `.m`, `.ts`, `.tsx`, `.js`, `.dart`, `.cs`.
@@ -31,9 +32,9 @@ Call sites (the usage patterns further down) are in the app's own sources:
 
 | Platform | Sign |
 |---|---|
-| Android | a Gradle build file applies `com.android.application` (or `androidApplication`, `android.application`) |
-| Kotlin Multiplatform | a Gradle build file or the catalog has `kotlin("multiplatform")`, `org.jetbrains.kotlin.multiplatform` or `kotlinMultiplatform` |
-| iOS | a `project.pbxproj` or a `Podfile` |
+| Android | a module build script applies `com.android.application` (or `androidApplication`, `android.application`) |
+| Kotlin Multiplatform | a build script or the catalog has `kotlin("multiplatform")`, `org.jetbrains.kotlin.multiplatform` or `kotlinMultiplatform` |
+| iOS | a `project.pbxproj` |
 | React Native | `react-native` in the dependencies of `package.json` |
 | Expo | `expo` in the dependencies of `package.json` |
 | Flutter | `pubspec.yaml` with a `flutter:` section and `sdk: flutter` |
@@ -47,7 +48,7 @@ If you find no platform at all, you're not at the app's root: find it first.
   this stack yet. Nalya still reads every connected tool, and subscriptions
   still arrive from the stores' server notifications.
 - Kotlin Multiplatform: `io.nalya:nalya` in `commonMain`, for Android and iOS.
-- Android: `io.nalya:nalya-android` (Maven Central).
+- Android: `io.nalya:nalya-android`.
 - iOS: the `NalyaSDK` Swift package, https://github.com/nalya-io/nalya-swift
 - Neither Android nor iOS found: you're not at the app's root.
 
@@ -58,23 +59,23 @@ which jobs the app *can* use the tool for; the usage patterns below confirm it.
 
 | Tool | Module | Jobs | Signatures in dependency files |
 |---|---|---|---|
-| PostHog | posthog | events, identity, errors, flags, experiments | `com.posthog`, `posthog-android`, `pod 'PostHog'`, `PostHog/posthog-ios`, `posthog-ios`, `posthog-react-native`, `posthog_flutter` |
+| PostHog | posthog | events, identity, errors, flags, experiments | `com.posthog`, `posthog-android`, `'PostHog'` (iOS manifest), `PostHog/posthog-ios`, `posthog-ios`, `posthog-react-native`, `posthog_flutter` |
 | Amplitude | analytics | events, identity | `com.amplitude:analytics-android`, `com.amplitude:android-sdk`, `'Amplitude'`, `'AmplitudeSwift'`, `amplitude/Amplitude-Swift`, `amplitude/Amplitude-iOS`, `@amplitude/analytics-react-native`, `@amplitude/react-native`, `amplitude_flutter` |
 | Amplitude | experiment | flags, experiments | `com.amplitude:experiment-android-client`, `'AmplitudeExperiment'`, `amplitude/experiment-ios-client`, `@amplitude/experiment-react-native-client`, `amplitude_experiment` |
 | Mixpanel | mixpanel | events, identity, flags, experiments | `com.mixpanel.android:mixpanel-android`, `'Mixpanel'`, `'Mixpanel-swift'`, `mixpanel/mixpanel-swift`, `mixpanel/mixpanel-iphone`, `mixpanel-react-native`, `mixpanel_flutter` |
-| Statsig | statsig | flags, experiments | `com.statsig:android-sdk`, `com.statsig:android-local-eval`, `pod 'Statsig'`, `statsig-io/statsig-kit`, `statsig-io/ios-sdk`, `@statsig/react-native-bindings`, `@statsig/expo-bindings`, `statsig-react-native`, `statsig:` (pubspec) |
+| Statsig | statsig | flags, experiments | `com.statsig:android-sdk`, `com.statsig:android-local-eval`, `'Statsig'` (iOS manifest), `statsig-io/statsig-kit`, `statsig-io/ios-sdk`, `@statsig/react-native-bindings`, `@statsig/expo-bindings`, `statsig-react-native`, `statsig:` (pubspec) |
 | Firebase | analytics | events | `firebase-analytics`, `'FirebaseAnalytics'`, `Firebase/Analytics`, `productName = FirebaseAnalytics`, `@react-native-firebase/analytics`, `firebase_analytics` |
 | Firebase | remote-config | flags | `firebase-config`, `'FirebaseRemoteConfig'`, `Firebase/RemoteConfig`, `productName = FirebaseRemoteConfig`, `@react-native-firebase/remote-config`, `firebase_remote_config` |
 | Firebase Crashlytics | crashlytics | errors | `firebase-crashlytics`, `com.google.firebase.crashlytics`, `'FirebaseCrashlytics'`, `Firebase/Crashlytics`, `productName = FirebaseCrashlytics`, `@react-native-firebase/crashlytics`, `firebase_crashlytics` |
-| Segment (router) | segment | events, identity | `com.segment.analytics.kotlin`, `com.segment.analytics.android`, `segmentio/analytics-swift`, `segmentio/analytics-ios`, `pod 'Segment'`, `pod 'Analytics'`, `@segment/analytics-react-native`, `segment_analytics` |
+| Segment (router) | segment | events, identity | `com.segment.analytics.kotlin`, `com.segment.analytics.android`, `segmentio/analytics-swift`, `segmentio/analytics-ios`, `'Segment'` (iOS manifest), `'Analytics'` (iOS manifest), `@segment/analytics-react-native`, `segment_analytics` |
 | mParticle (router) | mparticle | events, identity | `com.mparticle:android-core`, `mParticle-Apple-SDK`, `mparticle-apple-sdk`, `react-native-mparticle`, `mparticle_flutter_sdk` |
 | AppMetrica | appmetrica | events, errors, identity | `io.appmetrica.analytics:analytics`, `com.yandex.android:mobmetricalib`, `AppMetricaAnalytics`, `YandexMobileMetrica`, `appmetrica-sdk-ios`, `@appmetrica/react-native-analytics`, `appmetrica_plugin` |
-| Sentry | sentry | errors | `io.sentry:sentry-android`, `io.sentry.android.gradle`, `pod 'Sentry'`, `getsentry/sentry-cocoa`, `@sentry/react-native`, `sentry_flutter` |
-| LaunchDarkly | launchdarkly | flags, experiments | `com.launchdarkly:launchdarkly-android-client-sdk`, `pod 'LaunchDarkly'`, `launchdarkly/ios-client-sdk`, `launchdarkly-react-native-client-sdk`, `@launchdarkly/react-native-client-sdk`, `launchdarkly_flutter_client_sdk` |
+| Sentry | sentry | errors | `io.sentry:sentry-android`, `'Sentry'` (iOS manifest), `getsentry/sentry-cocoa`, `@sentry/react-native`, `sentry_flutter` |
+| LaunchDarkly | launchdarkly | flags, experiments | `com.launchdarkly:launchdarkly-android-client-sdk`, `'LaunchDarkly'` (iOS manifest), `launchdarkly/ios-client-sdk`, `launchdarkly-react-native-client-sdk`, `@launchdarkly/react-native-client-sdk`, `launchdarkly_flutter_client_sdk` |
 | Nalya SDK | sdk | errors | `io.nalya:nalya`, `io.nalya:nalya-android`, `nalya-io/nalya-swift`, `tapet-app/nalya-swift`, `io.verqu:verqu-android`; in code, `import io.nalya.sdk` or `import NalyaSDK` |
 
-Pods may be quoted with single or double quotes; search for the name in quotes
-either way.
+In iOS manifests the library name may be in single or double quotes; search
+for it either way.
 
 ### Destinations wired through a router
 
@@ -120,17 +121,17 @@ Beyond the five jobs, Nalya connects tools that feed its other screens.
 
 | Tool | Status | Screen | What Nalya does with it | Signatures |
 |---|---|---|---|---|
-| RevenueCat | connect | Revenue | trials, churn and offerings next to store sales | `com.revenuecat.purchases`, `RevenueCat/purchases-ios`, `pod 'RevenueCat'`, `react-native-purchases`, `purchases_flutter`, `purchases-kmp`, `revenuecat-kmp` |
-| Adapty | connect | Revenue | subscriptions and paywall test results | `io.adapty`, `adaptyteam/AdaptySDK-iOS`, `pod 'Adapty'`, `react-native-adapty`, `adapty_flutter` |
+| RevenueCat | connect | Revenue | trials, churn and offerings next to store sales | `com.revenuecat.purchases`, `RevenueCat/purchases-ios`, `'RevenueCat'` (iOS manifest), `react-native-purchases`, `purchases_flutter`, `purchases-kmp`, `revenuecat-kmp` |
+| Adapty | connect | Revenue | subscriptions and paywall test results | `io.adapty`, `adaptyteam/AdaptySDK-iOS`, `'Adapty'` (iOS manifest), `react-native-adapty`, `adapty_flutter` |
 | Superwall | connect | Revenue | paywall experiments and conversion | `com.superwall.sdk`, `Superwall-iOS`, `SuperwallKit`, `@superwall/react-native-superwall`, `superwallkit_flutter` |
-| Qonversion | connect | Revenue | subscription analytics | `io.qonversion`, `qonversion/qonversion-ios-sdk`, `pod 'Qonversion'`, `react-native-qonversion`, `qonversion_flutter` |
+| Qonversion | connect | Revenue | subscription analytics | `io.qonversion`, `qonversion/qonversion-ios-sdk`, `'Qonversion'` (iOS manifest), `react-native-qonversion`, `qonversion_flutter` |
 | Sentry | connect | Issues | crash-free rate per release on both stores | the Sentry signatures above |
-| Bugsnag | connect | Issues | stability score and crashes per release | `com.bugsnag:bugsnag-android`, `bugsnag/bugsnag-cocoa`, `pod 'Bugsnag'`, `@bugsnag/react-native`, `bugsnag_flutter` |
+| Bugsnag | connect | Issues | stability score and crashes per release | `com.bugsnag:bugsnag-android`, `bugsnag/bugsnag-cocoa`, `'Bugsnag'` (iOS manifest), `@bugsnag/react-native`, `bugsnag_flutter` |
 | Firebase Crashlytics | connect | Issues | crashes per version next to the Firebase connection | the Crashlytics signatures above |
-| AppsFlyer | connect | Revenue | organic vs paid installs, so ASO changes are measured on organic | `com.appsflyer:af-android-sdk`, `AppsFlyerFramework`, `AppsFlyerLib`, `react-native-appsflyer`, `appsflyer_sdk` |
-| Adjust | connect | Revenue | organic vs paid installs, so ASO changes are measured on organic | `com.adjust.sdk:adjust-android`, `adjust/ios_sdk`, `pod 'Adjust'`, `react-native-adjust`, `adjust_sdk` |
-| Branch | connect | Revenue | install attribution and deep links | `io.branch.sdk.android`, `BranchMetrics/ios-branch-deep-linking`, `pod 'Branch'`, `react-native-branch`, `flutter_branch_sdk` |
-| Intercom | connect | Reviews | support ticket themes next to review themes | `io.intercom.android`, `intercom/intercom-ios`, `pod 'Intercom'`, `@intercom/intercom-react-native`, `intercom_flutter` |
+| AppsFlyer | connect | Revenue | organic vs paid acquisition, so ASO changes are measured on organic | `com.appsflyer:af-android-sdk`, `AppsFlyerFramework`, `AppsFlyerLib`, `react-native-appsflyer`, `appsflyer_sdk` |
+| Adjust | connect | Revenue | organic vs paid acquisition, so ASO changes are measured on organic | `com.adjust.sdk:adjust-android`, `adjust/ios_sdk`, `'Adjust'` (iOS manifest), `react-native-adjust`, `adjust_sdk` |
+| Branch | connect | Revenue | attribution and deep links | `io.branch.sdk.android`, `BranchMetrics/ios-branch-deep-linking`, `'Branch'` (iOS manifest), `react-native-branch`, `flutter_branch_sdk` |
+| Intercom | connect | Reviews | support ticket themes next to review themes | `io.intercom.android`, `intercom/intercom-ios`, `'Intercom'` (iOS manifest), `@intercom/intercom-react-native`, `intercom_flutter` |
 | Zendesk | request | Reviews | support ticket themes next to review themes | `zendesk.messaging`, `com.zendesk:`, `zendesk/sdk_messaging_ios`, `ZendeskSDKMessaging`, `zendesk_messaging` |
 | Helpshift | request | Reviews | in-app support ticket themes | `com.helpshift`, `HelpshiftX`, `helpshift-sdk-ios`, `helpshift_flutter` |
 
@@ -138,7 +139,7 @@ Beyond the five jobs, Nalya connects tools that feed its other screens.
 
 | Tool | Status | Screen | What Nalya does with it | Sign |
 |---|---|---|---|---|
-| Xcode Cloud | connect | Releases | build status, through the App Store Connect key Nalya already has | `ci_scripts/ci_post_clone.sh`, `ci_pre_xcodebuild.sh` or `ci_post_xcodebuild.sh` |
+| Xcode Cloud | connect | Releases | build status, through the App Store Connect key Nalya already has | a `ci_scripts` folder next to the Xcode project |
 | Expo EAS | request | Releases | builds and submissions | `eas.json` |
 | Bitrise | connect | Releases | build status | `bitrise.yml` or `bitrise.yaml` |
 | Codemagic | connect | Releases | build status | `codemagic.yml` or `codemagic.yaml` |
