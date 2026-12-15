@@ -1,7 +1,7 @@
 ---
 name: setup
 description: Set up Nalya in this app. Finds every analytics, feature-flag, experiment and crash tool the app uses, decides which tool Nalya should read for each job (events, errors, flags, experiments, identity), adds and initializes the Nalya SDK, wires the buyer ref to the right tool, lists the connections to make in Nalya (the `connect` skill then makes them), and suggests other connectors the codebase already uses (subscriptions, attribution, crash reporting, CI, localization, AI coding tools). Use when the developer asks to add, integrate or set up Nalya, or asks which tools Nalya should connect for this app.
-allowed-tools: Read, Grep, Glob, Edit, Write
+allowed-tools: Read, Grep, Glob
 ---
 
 # Set up Nalya in this app
