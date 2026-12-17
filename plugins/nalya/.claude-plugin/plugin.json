@@ -1,6 +1,6 @@
 {
   "name": "nalya",
-  "displayName": "Nalya",
+  "displayName": "Nalya: Autonomous ASO & App Factory",
   "version": "0.4.7",
   "description": "Mobile app growth from Claude Code, through Nalya: reply to App Store and Google Play reviews, ASO for store listings, crash and ANR triage, feature flags and A/B experiments, releases and staged rollouts, and in-app purchase revenue. Also sets up the Nalya SDK in your app and connects your tools to Nalya from the terminal.",
   "author": {
